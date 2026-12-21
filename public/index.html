@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eclipse — Collega il tuo bot</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg"></div>
+<main class="card">
+  <h1>ECLIPSE <span>ANTI-NUKE</span></h1>
+  <p class="lead">Collega il tuo numero WhatsApp per generare la sessione del bot.</p>
+
+  <section id="step-phone">
+    <label for="phone">Numero WhatsApp (con prefisso, senza + o spazi)</label>
+    <input id="phone" inputmode="numeric" placeholder="393331234567" maxlength="15" autocomplete="tel">
+    <button id="go">Genera codice</button>
+    <p class="err" id="phone-err" hidden></p>
+  </section>
+
+  <section id="step-code" hidden>
+    <p class="lead">Apri WhatsApp su questo numero → <b>Impostazioni → Dispositivi collegati → Collega un dispositivo → Collega con numero di telefono</b>, poi inserisci:</p>
+    <div class="code" id="code">— — — —</div>
+    <p class="hint" id="waiting">In attesa che tu confermi dal telefono…</p>
+  </section>
+
+  <section id="step-done" hidden>
+    <div class="check">✓</div>
+    <h2>Bot connesso</h2>
+    <p class="lead">Ti abbiamo inviato il file <code>creds.json</code> nella chat <b>"Messaggi a te stesso"</b> su WhatsApp.</p>
+    <ol class="steps">
+      <li>Scarica <code>creds.json</code> da quella chat e mettilo dentro la cartella <code>session</code> del bot.</li>
+      <li>Scarica qui sotto il mini-installer per Katabump.</li>
+      <li>Carica su Katabump: <code>index.js</code>, <code>package.json</code> e <code>session/creds.json</code>.</li>
+      <li>Imposta la variabile d'ambiente <code>MEGA_BOT_URL</code> con il link del bot su Mega e avvia il container.</li>
+    </ol>
+    <div class="downloads">
+      <a href="/download/index.js" download>⬇ index.js</a>
+      <a href="/download/package.json" download>⬇ package.json</a>
+    </div>
+  </section>
+
+  <section id="step-error" hidden>
+    <p class="err" id="error-msg"></p>
+    <button id="retry">Riprova</button>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

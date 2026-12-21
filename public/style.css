@@ -1,0 +1,31 @@
+:root{color-scheme:dark;--bg:#07080c;--surface:#111522;--line:#242b40;--ink:#eef1f8;--muted:#8891a8;--accent:#6e7bff;--accent2:#b06bff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);position:relative;overflow-x:hidden}
+.bg{position:fixed;inset:-20%;background:radial-gradient(circle at 20% 15%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 45%),
+  radial-gradient(circle at 85% 80%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent 50%);filter:blur(40px);z-index:-1}
+.card{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:36px 32px}
+h1{margin:0 0 6px;font-size:1.5rem;letter-spacing:.02em}
+h1 span{color:var(--accent);font-weight:400}
+.lead{color:var(--muted);margin:0 0 22px}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--muted)}
+input{width:100%;padding:13px 14px;font:inherit;letter-spacing:.03em;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
+input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+button{width:100%;padding:13px;font:inherit;font-weight:700;letter-spacing:.02em;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:8px}
+button:disabled{opacity:.5;cursor:default}
+.err{color:#ff6b7a;font-size:.9rem;margin:10px 0 0}
+.code{font:700 2.3rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.3rem;text-align:center;
+  padding:22px;margin:18px 0;background:var(--bg);border:1px solid var(--accent);border-radius:10px;color:var(--accent)}
+.hint{text-align:center;color:var(--muted);font-size:.9rem}
+.check{width:54px;height:54px;line-height:54px;text-align:center;border-radius:50%;background:#1d8a5f22;
+  color:#3fd187;font-size:1.6rem;border:1px solid #3fd18755;margin-bottom:14px}
+.steps{padding-left:20px;color:var(--muted);font-size:.92rem}
+.steps li{margin-bottom:8px}
+.steps code{color:var(--ink)}
+.downloads{display:flex;gap:10px;margin-top:18px}
+.downloads a{flex:1;text-align:center;padding:11px;border:1px solid var(--line);border-radius:8px;
+  color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:600}
+.downloads a:hover{border-color:var(--accent)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#ffffff10;padding:1px 5px;border-radius:4px}
