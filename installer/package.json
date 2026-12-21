@@ -1,0 +1,13 @@
+{
+  "name": "eclipse-katabump-installer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini-installer: scarica ed avvia Eclipse Anti-Nuke su Katabump",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
