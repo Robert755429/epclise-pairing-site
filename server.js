@@ -15,7 +15,7 @@ const pino = require('pino');
 const B = require('@whiskeysockets/baileys');
 
 const makeWASocket = B.default || B;
-const { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, Browsers } = B;
+const { useMultiFileAuthState, DisconnectReason } = B;
 
 const PORT = process.env.PORT || 3000;
 const TMP_ROOT = path.join(__dirname, 'tmp_sessions');
@@ -89,19 +89,6 @@ async function startPairing(id, dir, phone) {
   const { state, saveCreds } = await useMultiFileAuthState(dir);
   let requested = false;
 
-  // Senza questo, Baileys si presenta a WhatsApp con la versione del
-  // protocollo "di base" imbottita nella libreria: se WhatsApp nel
-  // frattempo ha aggiornato il protocollo (succede spesso), la richiesta
-  // del pairing code viene rifiutata subito con un errore generico.
-  // Recuperarla "al volo" è lo stesso fix già verificato nel bot anti-nuke.
-  let waVersion;
-  try {
-    const v = await fetchLatestBaileysVersion();
-    waVersion = v.version;
-  } catch (_) {
-    waVersion = undefined; // se anche questo fallisce, Baileys usa il suo default
-  }
-
   function connect() {
     const sock = makeWASocket({
       auth: state,
@@ -110,8 +97,6 @@ async function startPairing(id, dir, phone) {
       markOnlineOnConnect: false,
       syncFullHistory: false,
       getMessage: async () => undefined,
-      ...(waVersion ? { version: waVersion } : {}),
-      ...(Browsers && Browsers.ubuntu ? { browser: Browsers.ubuntu('Chrome') } : {}),
     });
 
     const current = sessions.get(id);
@@ -135,15 +120,11 @@ async function startPairing(id, dir, phone) {
         } catch (e) {
           requested = false;
           const s = sessions.get(id);
-          const reason = (e && e.message) ? e.message : 'errore sconosciuto';
           if (s) {
             s.status = 'error';
-            // Il motivo reale va in log sempre; lo aggiungiamo anche alla
-            // risposta (in piccolo) così non resta un mistero da indovinare
-            // ogni volta da uno screenshot: si vede subito il perché.
-            s.error = 'Impossibile generare il codice (' + reason + '). Controlla il numero e riprova.';
+            s.error = 'Impossibile generare il codice. Controlla il numero e riprova.';
           }
-          log('richiesta pairing fallita per', phone, '->', reason);
+          log('richiesta pairing fallita:', e && e.message);
         }
       }
 
@@ -166,25 +147,14 @@ async function startPairing(id, dir, phone) {
           lastDisconnect && lastDisconnect.error && lastDisconnect.error.output
             ? lastDisconnect.error.output.statusCode
             : undefined;
-
-        // DisconnectReason.restartRequired (515) succede dopo il primo
-        // collegamento riuscito. DisconnectReason.connectionClosed (428)
-        // è quello che Baileys usa SUBITO DOPO aver generato un pairing
-        // code: è normale, va solo riconnesso con la stessa sessione,
-        // SENZA richiedere un altro codice (per questo "requested" non
-        // viene toccato qui). Trattarlo come errore fatale è il motivo per
-        // cui prima, a volte, appariva un errore anche quando il codice
-        // era stato generato correttamente.
-        const alreadyHaveCode = sessions.get(id) && sessions.get(id).status === 'code';
-        if (code === DisconnectReason.restartRequired || (code === DisconnectReason.connectionClosed && alreadyHaveCode)) {
+        if (code === DisconnectReason.restartRequired) {
           connect();
           return;
         }
-
         const s = sessions.get(id);
         if (s && s.status !== 'connected') {
           s.status = 'error';
-          s.error = 'Connessione interrotta prima del collegamento (codice ' + (code || '?') + '). Riprova.';
+          s.error = 'Connessione interrotta prima del collegamento. Riprova.';
           cleanDir(dir);
         }
       }
